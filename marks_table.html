@@ -49,7 +49,12 @@ button:hover{background:#d65a12;}
 
     <table>
         <thead>
-            <tr><th>Adm No</th><th>Roll No</th><th>Student Name</th><th>Marks</th></tr>
+            <tr>
+                <th>Adm No</th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th id="marksHeader">Marks</th>
+            </tr>
         </thead>
         <tbody id="studentTable"></tbody>
     </table>
@@ -80,6 +85,9 @@ function getMaxLimit() {
     var subject = document.getElementById("subject").innerText.trim();
     return (exam.includes("Summative") && subject !== "Art Education") ? 100 : 50;
 }
+
+// Update the table header to show the max marks limit
+document.getElementById("marksHeader").innerText = "Marks (Out of " + getMaxLimit() + ")";
 
 function loadStudents() {
     var exam = params.get("exam");
