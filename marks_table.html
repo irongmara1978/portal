@@ -75,6 +75,12 @@ document.getElementById("exam").innerText = params.get("exam");
 document.getElementById("class").innerText = className;
 document.getElementById("subject").innerText = params.get("subject");
 
+function getMaxLimit() {
+    var exam = document.getElementById("exam").innerText.trim();
+    var subject = document.getElementById("subject").innerText.trim();
+    return (exam.includes("Summative") && subject !== "Art Education") ? 100 : 50;
+}
+
 function loadStudents() {
     var exam = params.get("exam");
     var subject = params.get("subject");
@@ -116,8 +122,7 @@ function saveMarks(){
     var rows = document.querySelectorAll("#studentTable tr");
     var marksData = [];
     var exam = document.getElementById("exam").innerText;
-    var maxLimit = exam.includes("Summative") ? 100 : 50;
-    var minLimit = exam.includes("Summative") ? 30 : 15;
+    var maxLimit = getMaxLimit();
 
     for(var i=0;i<rows.length;i++){
         var input = rows[i].querySelector(".marks");
@@ -160,9 +165,9 @@ document.addEventListener("click",function(e){
 });
 
 function validateMarks(input){
-    var exam = document.getElementById("exam").innerText;
-    var max = exam.includes("Summative") ? 100 : 50;
-    input.style.border = (Number(input.value) > max) ? "2px solid red" : "1px solid #ccc";
+    var max = getMaxLimit();
+    var val = Number(input.value);
+    input.style.border = (isNaN(val) || val < 0 || val > max) ? "2px solid red" : "1px solid #ccc";
 }
 
 document.addEventListener("keydown", function(e){
